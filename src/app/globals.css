@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #D4A0FF;
+  --color-primary-bright: #E8C6FF;
+  --color-accent: #7DF9CC;
+  --color-surface: #110B18;
+  --color-surface-2: #1A1024;
+  --color-muted: #7A6B8A;
+  --color-bg: #0C0612;
+  --font-display: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: #F0E8F8;
+  overflow-x: hidden;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
+
+/* ============================
+   TYPOGRAPHY — Champions-inspired
+   condensed uppercase display heads
+   ============================ */
+.display-heading {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+/* ============================
+   NAV PILL — clean animated pill
+   replaces gooey filter (caused black bleed)
+   ============================ */
+.pill-nav {
+  display: flex;
+  gap: 0.25rem;
+  padding: 4px;
+  border-radius: 100vw;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pill-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 100vw;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.25s ease;
+  z-index: 1;
+}
+.pill-nav a:hover { color: rgba(255, 255, 255, 0.85); }
+.pill-nav a.active {
+  color: #0C0612;
+}
+.pill-nav a.active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 100vw;
+  background: #D4A0FF;
+  z-index: -1;
+  animation: pill-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes pill-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ============================
+   TILTED CARD — ReactBits Port
+   ============================ */
+.tilted-card-figure {
+  position: relative;
+  perspective: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tilted-card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.tilted-card-img {
+  position: absolute;
+  top: 0; left: 0;
+  object-fit: cover;
+  border-radius: 20px;
+  will-change: transform;
+  transform: translateZ(0);
+}
+.tilted-card-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  will-change: transform;
+  transform: translateZ(30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(0deg, rgba(12,6,18,0.9) 0%, rgba(12,6,18,0.4) 35%, transparent 65%);
+}
+.tilted-card-caption {
+  pointer-events: none;
+  position: absolute;
+  left: 0; top: 0;
+  border-radius: 6px;
+  background: #D4A0FF;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0C0612;
+  z-index: 3;
+}
+@media (max-width: 768px) {
+  .tilted-card-caption { display: none; }
+}
+
+/* ============================
+   GLASS & CARDS
+   ============================ */
+.glass {
+  background: rgba(12, 6, 18, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 160, 255, 0.08);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(17, 11, 24, 0.95), rgba(12, 6, 18, 0.98));
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Animated gradient border CTA */
+.cta-glow {
+  position: relative;
+  z-index: 1;
+  background: #D4A0FF;
+  color: #0C0612;
+}
+.cta-glow:hover {
+  box-shadow: 0 0 30px rgba(212, 160, 255, 0.5);
+}
+
+/* Floating orb — ausdata style */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  animation: orb-float 10s ease-in-out infinite alternate;
+}
+@keyframes orb-float {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-30px) scale(1.08); }
+}
+
+/* Dot grid pattern */
+.dot-grid {
+  background-image: radial-gradient(rgba(212, 160, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scrollbar — matches palette */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0C0612; }
+::-webkit-scrollbar-thumb { background: #2A1F3A; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #D4A0FF; }
